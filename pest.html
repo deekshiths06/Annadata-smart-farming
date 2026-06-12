@@ -1,0 +1,39 @@
+<input type="file" id="pestImage">
+
+<br><br>
+
+<button onclick="detectPest()">
+    Detect Pest
+</button>
+
+<br><br>
+
+<div id="result"></div>
+<footer>
+    <p>© 2026 ANNADATA | Empowering Farmers into Smart Farming</p>
+</footer>
+<script>
+
+function detectPest(){
+
+    let image =
+    document.getElementById("pestImage").value;
+
+    if(image === ""){
+
+        document.getElementById("result").innerHTML =
+        "<h3 style='color:red;'>❌ No Image Selected</h3>";
+
+        return;
+    }
+
+    document.getElementById("result").innerHTML =
+    `
+    <h3 style="color:green;">✅ Pest Detected: Aphids</h3>
+    <p><b>Medicine:</b> Imidacloprid 17.8% SL</p>
+    <p><b>Dosage:</b> 0.3 ml per litre of water</p>
+    <p><b>Status:</b> Treatment Recommended</p>
+    `;
+}
+
+</script>

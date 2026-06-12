@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Market Prices</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="soil.html">Soil</a>
+    <a href="weather.html">Weather</a>
+    <a href="pest.html">Pest</a>
+    <a href="market.html">Market</a>
+</nav>
+
+<div class="container">
+
+    <h1>💰 Market Prices</h1>
+
+    <h3>Select Mandi</h3>
+
+    <select id="mandi" onchange="showPrice()">
+        <option value="">-- Select Mandi --</option>
+        <option value="Bangalore">Bangalore Mandi</option>
+        <option value="Mysore">Mysore Mandi</option>
+        <option value="Tumkur">Tumkur Mandi</option>
+        <option value="Mandya">Mandya Mandi</option>
+    </select>
+
+    <br><br>
+
+    <div id="result">
+        <p>Select a mandi to view crop prices.</p>
+    </div>
+
+    <br>
+
+    <button onclick="window.location.href='dashboard.html'">
+        Back to Dashboard
+    </button>
+
+</div>
+<footer>
+    <p>© 2026 ANNADATA | Empowering Farmers into Smart Farming</p>
+</footer>
+<script>
+function showPrice(){
+
+    let mandi = document.getElementById("mandi").value;
+    let result = document.getElementById("result");
+
+    if(mandi=="Bangalore"){
+        result.innerHTML =
+        "<h3>Bangalore Mandi</h3><p>Rice : ₹42/kg</p><p>Wheat : ₹35/kg</p><p>Maize : ₹28/kg</p>";
+    }
+
+    else if(mandi=="Mysore"){
+        result.innerHTML =
+        "<h3>Mysore Mandi</h3><p>Rice : ₹40/kg</p><p>Wheat : ₹33/kg</p><p>Maize : ₹27/kg</p>";
+    }
+
+    else if(mandi=="Tumkur"){
+        result.innerHTML =
+        "<h3>Tumkur Mandi</h3><p>Rice : ₹41/kg</p><p>Wheat : ₹34/kg</p><p>Maize : ₹29/kg</p>";
+    }
+
+    else if(mandi=="Mandya"){
+        result.innerHTML =
+        "<h3>Mandya Mandi</h3><p>Rice : ₹43/kg</p><p>Wheat : ₹36/kg</p><p>Maize : ₹30/kg</p>";
+    }
+
+    else{
+        result.innerHTML =
+        "<p>Select a mandi to view crop prices.</p>";
+    }
+}
+</script>
+
+</body>
+</html>

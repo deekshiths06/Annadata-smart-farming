@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Annadata - Register</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#4CAF50,#8BC34A);
+        }
+
+        .container{
+            background:white;
+            width:350px;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 0 15px rgba(0,0,0,0.2);
+            text-align:center;
+        }
+
+        h1{
+            color:#2E7D32;
+            margin-bottom:10px;
+        }
+
+        h2{
+            margin-bottom:20px;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin:10px 0;
+            border:1px solid #ccc;
+            border-radius:8px;
+        }
+
+        .password-box{
+            position:relative;
+        }
+
+        .password-box span{
+            position:absolute;
+            right:15px;
+            top:22px;
+            cursor:pointer;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:8px;
+            background:#4CAF50;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#388E3C;
+        }
+
+        a{
+            color:#4CAF50;
+            text-decoration:none;
+        }
+
+        p{
+            margin-top:15px;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🌾 ANNADATA</h1>
+    <h2>Register</h2>
+
+    <input type="text" id="username" placeholder="Enter Username">
+
+    <div class="password-box">
+        <input type="password" id="password" placeholder="Enter Password">
+        <span onclick="togglePassword()">👁️</span>
+    </div>
+
+    <button onclick="register()">Sign Up</button>
+
+    <p>
+        Already have an account?
+        <a href="index.html">Login</a>
+    </p>
+
+</div>
+
+<script>
+
+function togglePassword(){
+
+    let pass=document.getElementById("password");
+
+    if(pass.type==="password")
+        pass.type="text";
+    else
+        pass.type="password";
+}
+
+function register(){
+
+    let user=document.getElementById("username").value;
+    let pass=document.getElementById("password").value;
+
+    if(user==="" || pass===""){
+        alert("Please fill all fields");
+        return;
+    }
+
+    localStorage.setItem("username",user);
+    localStorage.setItem("password",pass);
+
+    alert("Registration Successful");
+
+    window.location.href="index.html";
+}
+
+</script>
+
+</body>
+</html>

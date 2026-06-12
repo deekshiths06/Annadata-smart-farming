@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farmer Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="soil.html">Soil</a>
+    <a href="weather.html">Weather</a>
+    <a href="pest.html">Pest</a>
+    <a href="market.html">Market</a>
+    <a href="about.html">About</a>
+</nav>
+
+<div class="profile-card">
+
+    <h2>👨‍🌾 Farmer Profile</h2>
+
+    <p><b>Name:</b> <span id="showName"></span></p>
+
+    <p><b>Village:</b> <span id="showVillage"></span></p>
+
+    <p><b>Crop:</b> <span id="showCrop"></span></p>
+
+    <p><b>Land Area:</b> <span id="showLand"></span></p>
+
+    <br>
+
+    <button onclick="editProfile()">
+        ✏️ Edit Profile
+    </button>
+
+    <br><br>
+
+    <div id="editSection" style="display:none;">
+
+        <input type="text" id="name" placeholder="Enter Name">
+        <br><br>
+
+        <input type="text" id="village" placeholder="Enter Village">
+        <br><br>
+
+        <input type="text" id="crop" placeholder="Enter Crop Name">
+        <br><br>
+
+        <input type="text" id="land" placeholder="Enter Land Area (Acres)">
+        <br><br>
+
+        <button onclick="saveProfile()">
+            Save Profile
+        </button>
+
+    </div>
+
+    <br>
+
+    <button onclick="window.location.href='dashboard.html'">
+        Back to Dashboard
+    </button>
+
+</div>
+
+<footer>
+    <p>© 2026 ANNADATA | Empowering Farmers into Smart Farming</p>
+</footer>
+
+<script>
+
+function loadProfile(){
+
+    document.getElementById("showName").innerHTML =
+    localStorage.getItem("username") || "Not Added";
+
+    document.getElementById("showVillage").innerHTML =
+    localStorage.getItem("village") || "Not Added";
+
+    document.getElementById("showCrop").innerHTML =
+    localStorage.getItem("crop") || "Not Added";
+
+    document.getElementById("showLand").innerHTML =
+    localStorage.getItem("land") || "Not Added";
+}
+
+function editProfile(){
+
+    document.getElementById("editSection").style.display = "block";
+
+    document.getElementById("name").value =
+    localStorage.getItem("username") || "";
+
+    document.getElementById("village").value =
+    localStorage.getItem("village") || "";
+
+    document.getElementById("crop").value =
+    localStorage.getItem("crop") || "";
+
+    document.getElementById("land").value =
+    localStorage.getItem("land") || "";
+}
+
+function saveProfile(){
+
+    localStorage.setItem(
+        "username",
+        document.getElementById("name").value
+    );
+
+    localStorage.setItem(
+        "village",
+        document.getElementById("village").value
+    );
+
+    localStorage.setItem(
+        "crop",
+        document.getElementById("crop").value
+    );
+
+    localStorage.setItem(
+        "land",
+        document.getElementById("land").value
+    );
+
+    alert("Profile Updated Successfully");
+
+    document.getElementById("editSection").style.display = "none";
+
+    loadProfile();
+}
+
+loadProfile();
+
+</script>
+
+</body>
+</html>

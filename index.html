@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Annadata Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🌾 ANNADATA</h1>
+    <h2>Login</h2>
+
+    <input type="text" id="username" placeholder="Username">
+
+    <div class="password-box">
+        <input type="password" id="password" placeholder="Password">
+        <span onclick="togglePassword()">👁️</span>
+    </div>
+
+    <button onclick="login()">Sign In</button>
+
+    <p>Don't have an account?
+        <a href="register.html">Register</a>
+    </p>
+
+</div>
+
+<script>
+function togglePassword(){
+    let pass=document.getElementById("password");
+
+    if(pass.type==="password")
+        pass.type="text";
+    else
+        pass.type="password";
+}
+
+function login(){
+
+    let user=document.getElementById("username").value;
+    let pass=document.getElementById("password").value;
+
+    let savedUser=localStorage.getItem("username");
+    let savedPass=localStorage.getItem("password");
+
+    if(user===savedUser && pass===savedPass){
+        alert("Login Successful");
+        window.location="dashboard.html";
+    }
+    else{
+        alert("Invalid Username or Password");
+    }
+}
+</script>
+
+</body>
+</html>

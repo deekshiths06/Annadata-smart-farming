@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ANNADATA Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+
+    <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="soil.html">Soil</a>
+        <a href="weather.html">Weather</a>
+        <a href="pest.html">Pest</a>
+        <a href="market.html">Market</a>
+        <a href="about.html">About</a>
+    </div>
+
+    <div class="profile-menu">
+
+        <button class="profile-btn">👨‍🌾</button>
+
+        <div class="dropdown-content">
+
+            <a href="profile.html">View Profile</a>
+
+            <a href="#" onclick="logout()">Logout</a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="dashboard">
+
+    <h1>🌾 ANNADATA</h1>
+    <h2>Empowering Farmers into Smart Farming</h2>
+<h3>Welcome, <span id="username"></span></h3>
+
+<script>
+document.getElementById("username").innerHTML =
+localStorage.getItem("farmerName") ||
+localStorage.getItem("username");
+</script>
+    <div class="cards">
+
+        <div class="card">
+            <h3>🌱 Soil Health</h3>
+            <p>Soil Moisture: 45%</p>
+            <button onclick="window.location.href='soil.html'">
+                View Details
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>☁ Weather Forecast</h3>
+            <p>Sunny | 30°C</p>
+            <button onclick="window.location.href='weather.html'">
+                View Details
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>🐛 Pest Detection</h3>
+            <p>No Pest Detected</p>
+            <button onclick="window.location.href='pest.html'">
+                View Details
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>💰 Market Prices</h3>
+            <p>Rice: ₹40/kg</p>
+            <button onclick="window.location.href='market.html'">
+                View Details
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>🤖 AI Recommendation</h3>
+            <p>Irrigation Recommended</p>
+            <p>Weather Suitable for Farming</p>
+        </div>
+
+    </div>
+
+    <br><br>
+
+    <button class="logout-btn" onclick="logout()">
+        Sign Out
+    </button>
+
+</div>
+<footer>
+    <p>© 2026 ANNADATA | Empowering Farmers into Smart Farming</p>
+</footer>
+<script>
+
+function logout(){
+
+    localStorage.removeItem("username");
+
+    alert("Logged Out Successfully");
+
+    window.location.href="index.html";
+}
+
+</script>
+
+</body>
+</html>
